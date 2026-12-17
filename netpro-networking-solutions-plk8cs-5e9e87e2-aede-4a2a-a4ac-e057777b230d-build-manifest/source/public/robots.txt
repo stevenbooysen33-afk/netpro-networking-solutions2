@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://netpro-networking-solutions-plk8cs.v2.appdeploy.ai/sitemap.xml

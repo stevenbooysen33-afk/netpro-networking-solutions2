@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Navigate services and brands from homepage",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "homepage navigation",
+      "service sections including wireless solar-powered Wi-Fi camera installation",
+      "printer brands and copier cash purchase messaging",
+      "public Environment Support Agreement Basic, Standard and Pro prices",
+      "public Printer & Copier Service Plan Basic, Standard and Pro prices"
+    ],
+    "description": "Checks the public website presents NetPro's intended service range and equipment brands.",
+    "steps": [
+      "Open the homepage",
+      "Navigate to the Services section",
+      "Review printer brands and copier purchase information"
+    ],
+    "expected": "Network services, printer/copier sales, agreements and wireless solar-powered Wi-Fi camera installation are visible; Environment Support Agreement tiers show R2,000, R3,500 and R5,500 per site/month; Printer & Copier tiers show R500, R850 and R1,250 per machine/month; HP, Canon, Kyocera, Triumph-Adler and Olivetti are listed; cash purchase and no-finance messaging appears."
+  },
+  {
+    "name": "Open WhatsApp and email contact links",
+    "viewport": "mobile",
+    "covers": [
+      "WhatsApp contact link",
+      "email contact link",
+      "mobile responsive contact"
+    ],
+    "description": "Checks contact actions are available and correctly addressed on mobile.",
+    "steps": [
+      "Open the website on a mobile viewport",
+      "Tap the WhatsApp contact button",
+      "Return and tap the email contact link"
+    ],
+    "expected": "WhatsApp link targets 27748939008 and email link targets info.netprosolution1@gmail.com."
+  },
+  {
+    "name": "Quote request validates required fields",
+    "viewport": "desktop",
+    "covers": ["quote request form validation", "required customer fields"],
+    "description": "Checks quote form cannot submit without essential customer information.",
+    "steps": [
+      "Scroll to Request a Quote",
+      "Leave required fields blank",
+      "Submit the form"
+    ],
+    "expected": "Browser validation blocks submission and prompts for required information."
+  },
+  {
+    "name": "Quote request hands off via email",
+    "viewport": "mobile",
+    "covers": ["quote request form submission", "mailto quote handoff"],
+    "description": "Checks a completed quote request is handed off through the visitor's email application.",
+    "steps": [
+      "Fill in name, business/school, phone, service needed and message",
+      "Select wireless solar-powered Wi-Fi camera installation as the service",
+      "Submit the quote request"
+    ],
+    "expected": "The service choice is available and the browser opens an email draft addressed to info.netprosolution1@gmail.com with the quote details."
+  }
+]
