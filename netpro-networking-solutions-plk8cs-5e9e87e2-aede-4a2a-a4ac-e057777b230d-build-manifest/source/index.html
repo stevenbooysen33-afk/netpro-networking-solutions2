@@ -1185,7 +1185,40 @@
 
       <div class="py-6 border-b border-navy-800" aria-labelledby="share-site-heading">
         <h4 id="share-site-heading" class="text-xs font-bold uppercase tracking-wider text-white mb-4">Share this website</h4>
-        <div class="flex flex-wrap gap-3">
+        <<div class="flex flex-wrap gap-3 items-center">
+  <img src="/resources/icons.jpg" usemap="#netpro-social-map"
+       width="160" height="128"
+       alt="Share NetPro on Facebook, Instagram, WhatsApp or TikTok"
+       style="display:block;background:#fff;border-radius:12px">
+
+  <map name="netpro-social-map">
+    <area shape="circle" coords="51,35,23" href="#" alt="Share on Facebook" onclick="return shareNetProPage('facebook')">
+    <area shape="circle" coords="110,35,23" href="#" alt="Share using Instagram" onclick="return shareNetProPage('instagram')">
+    <area shape="circle" coords="51,92,23" href="#" alt="Share on WhatsApp" onclick="return shareNetProPage('whatsapp')">
+    <area shape="circle" coords="110,92,23" href="#" alt="Share using TikTok" onclick="return shareNetProPage('tiktok')">
+  </map>
+</div>
+
+<script>
+function shareNetProPage(platform) {
+  const url = window.location.href;
+
+  if (platform === "facebook") {
+    window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank");
+  } else if (platform === "whatsapp") {
+    const message = "Discover NetPro Networking Solutions: " + url;
+    window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+  } else if (navigator.share) {
+    navigator.share({ title: document.title, url }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url)
+      .then(() => alert("Website link copied. You can share it on " + platform + "."))
+      .catch(() => prompt("Copy this link to share:", url));
+  }
+
+  return false;
+}
+</script>div class="flex flex-wrap gap-3">
           <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnetpro-networking-solutions-plk8cs.v2.appdeploy.ai%2F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">Facebook</a>
           <a href="https://wa.me/?text=Discover%20NetPro%20Networking%20Solutions%3A%20https%3A%2F%2Fnetpro-networking-solutions-plk8cs.v2.appdeploy.ai%2F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">WhatsApp</a>
           <button type="button" data-device-share="TikTok" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold transition">TikTok</button>
