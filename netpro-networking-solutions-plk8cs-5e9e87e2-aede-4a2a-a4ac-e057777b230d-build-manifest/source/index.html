@@ -1484,36 +1484,7 @@ function shareNetProPage(platform) {
     });
   </script>
 <section aria-label="Share this website" style="text-align:center;padding:24px">
-  <p>Share NetPro</p>
-  <img src="/resources/icons.jpg" width="160" height="128" alt="Facebook, Instagram, WhatsApp and TikTok sharing options" usemap="#netpro-share">
-  <map name="netpro-share">
-    <area shape="circle" coords="51,35,23" href="#" alt="Share on Facebook" onclick="return shareNetPro('facebook')">
-    <area shape="circle" coords="110,35,23" href="#" alt="Share using Instagram" onclick="return shareNetPro('instagram')">
-    <area shape="circle" coords="51,92,23" href="#" alt="Share on WhatsApp" onclick="return shareNetPro('whatsapp')">
-    <area shape="circle" coords="110,92,23" href="#" alt="Share using TikTok" onclick="return shareNetPro('tiktok')">
-  </map>
-</section>
-<script>
-function shareNetPro(platform) {
-  const url = location.href;
-  if (platform === "facebook") {
-    window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank");
-    return false;
-  }
-  if (platform === "whatsapp") {
-    window.open("https://wa.me/?text=" + encodeURIComponent(document.title + " " + url), "_blank");
-    return false;
-  }
-  if (navigator.share) {
-    navigator.share({ title: document.title, url }).catch(() => {});
-  } else {
-    navigator.clipboard.writeText(url).then(() => alert("Website link copied. You can share it in " + platform + "."));
-  }
-  return false;
-}
-</script>
-<section style="max-width:600px;margin:32px auto;padding:24px;border:1px solid #dbe3ee;border-radius:16px;text-align:center;font-family:Arial,sans-serif">
-  <h2 style="margin:0 0 8px">Rate our service</h2>
+    <h2 style="margin:0 0 8px">Rate our service</h2>
   <p style="margin:0 0 16px">How was your experience with NetPro?</p>
 
   <div id="netpro-rating-stars" role="group" aria-label="Choose a rating from 1 to 5">
